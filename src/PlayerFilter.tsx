@@ -1,0 +1,6 @@
+import{useState}from'react';import{asset}from'./paths';
+export type FilterPlayer={id:string;name:string;avatar?:string};
+export function PlayerFilter({players,selected,onChange}:{players:FilterPlayer[];selected:string[];onChange:(ids:string[])=>void}){
+ const[multi,Multi]=useState(true),[search,Search]=useState('');
+ return <fieldset className="avatar-filter"><legend>玩家筛选</legend><div className="avatar-filter-tools"><button type="button" aria-pressed={!multi} onClick={()=>{Multi(false);onChange(selected.slice(0,1))}}>单选</button><button type="button" aria-pressed={multi} onClick={()=>Multi(true)}>多选</button><button type="button" onClick={()=>onChange([])}>全部玩家</button><input aria-label="搜索筛选玩家" placeholder="搜索昵称" value={search} onChange={e=>Search(e.target.value)}/></div><div className="avatar-filter-list">{players.filter(p=>p.name.includes(search)).map(p=><button key={p.id} type="button" aria-label={`筛选玩家 ${p.name}`} aria-pressed={selected.includes(p.id)} onClick={()=>onChange(multi?(selected.includes(p.id)?selected.filter(id=>id!==p.id):[...selected,p.id]):selected[0]===p.id?[]:[p.id])}>{p.avatar?<img src={asset(p.avatar)} alt=""/>:<span>{p.name.slice(0,2)}</span>}<b>{p.name}</b>{selected.includes(p.id)&&<i>✓</i>}</button>)}</div></fieldset>
+}

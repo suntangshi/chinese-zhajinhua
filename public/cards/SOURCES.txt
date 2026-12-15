@@ -1,0 +1,16 @@
+Uniform vector deck v5 — 52 faces + back, 570 × 870 coordinate system.
+Shared geometry: scripts/card-reference/template.mjs.
+Court frame: x=84, y=84, width=402, height=702. All four margins are 84.
+All 52 faces share the same fixed rank box and corner suit placement.
+Court figure artwork: public-domain Vector Playing Cards / Byron Knoll, contributors.
+Source: https://github.com/notpeter/Vector-Playing-Cards
+Only vector figure paths are retained; original paper, borders, ranks and suit marks
+are discarded. Figure paths are fitted into the common frame; its border is redrawn.
+Serif rank outlines are pre-generated path geometry, independent of browser fonts.
+Diamonds: original curved-edge path for every corner and A/2–10 pip;
+straight-edge diamond only for the two marks beside the figure on J/Q/K diamonds.
+No photograph, raster image, photo perspective or paper offset is embedded.
+Reference photos remain in scripts/card-reference solely for design reference.
+Rebuild: node scripts/update-card-design.mjs
+Optional font outline regeneration on macOS:
+swift scripts/card-reference/generate-rank-outlines.swift scripts/card-reference/rank-outlines.json

@@ -1,0 +1,6 @@
+export const BET_LADDER=[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000];
+export function seenRate(blind){return BET_LADDER.find(v=>v>=blind*2)||Math.ceil(blind*2);}
+export function minimumBet(r,p){return p.looked?Math.max(seenRate(r.blindBase||1),r.seenFloor||2):r.blindBase||1;}
+export function raiseLevel(r,p,amount){if(p.looked){r.seenFloor=Math.max(r.seenFloor||2,amount);r.blindBase=Math.max(r.blindBase||1,...BET_LADDER.filter(v=>seenRate(v)<=amount));}else r.blindBase=Math.max(r.blindBase||1,amount);}
+export function captureBet(r){return {pot:r.pot,potChips:{...r.potChips},turn:r.turn,actions:r.actions,mustFollowSeat:r.mustFollowSeat??null,mustFollowAmount:r.mustFollowAmount??0,blindBase:r.blindBase||1,seenFloor:r.seenFloor||2,players:[...r.players,...r.departed.filter(p=>p.id&&p.chips)].map(p=>({id:p.id,balance:p.balance,chips:{...p.chips},credit:p.credit}))};}
+export function restoreBet(r,before){for(const key of['pot','potChips','turn','actions','mustFollowSeat','mustFollowAmount','blindBase','seenFloor'])r[key]=structuredClone(before[key]);for(const saved of before.players){const p=[...r.players,...r.departed].find(p=>p.id===saved.id);if(!p)throw Error('参与者变化，不能撤销');p.balance=saved.balance;p.chips={...saved.chips};p.credit=saved.credit;}}
